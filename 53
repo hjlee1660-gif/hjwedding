@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>호중 ♥ 혜림 모바일 청첩장</title>
+  <style>
+    :root {
+      --bg: #f8f4ef;
+      --card: rgba(255,255,255,0.82);
+      --text: #2f2a26;
+      --sub: #7a6d63;
+      --line: rgba(47, 42, 38, 0.12);
+      --accent: #b28d6b;
+      --accent-soft: #f6e6eb;
+      --button: #f7dce5;
+      --button-text: #684c59;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.72), rgba(255,255,255,0.2) 34%),
+        linear-gradient(180deg, #fcf7f3 0%, #f7f0ea 100%);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .sakura-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 0 18px 56px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sakura {
+      position: absolute;
+      top: -12vh;
+      width: 22px;
+      height: 22px;
+      opacity: 0.72;
+      will-change: transform;
+      animation-name: sakura-fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      filter: drop-shadow(0 2px 2px rgba(198, 141, 160, 0.14));
+    }
+
+    .sakura::before {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path fill='%23ffd8e3' d='M33 6c4 5 6 10 6 15 0 4-2 7-4 10 4-2 7-4 11-4 5 0 10 2 15 6-2 6-5 10-9 13-3 2-7 2-11 2 3 2 6 5 7 9 2 5 1 10-1 16-6 0-11-1-15-4-3-2-5-6-7-10-1 4-3 8-7 10-4 3-9 4-15 4-2-6-3-11-1-16 1-4 4-7 7-9-4 0-8 0-11-2-4-3-7-7-9-13 5-4 10-6 15-6 4 0 7 2 11 4-2-3-4-6-4-10 0-5 2-10 6-15 2-2 3-2 5 0z'/><circle cx='32' cy='34' r='5' fill='%23f2a8ba'/></svg>");
+      animation: sakura-spin 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes sakura-fall {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+      25% { transform: translate3d(18px, 25vh, 0) rotate(60deg); }
+      50% { transform: translate3d(-14px, 55vh, 0) rotate(140deg); }
+      75% { transform: translate3d(24px, 82vh, 0) rotate(240deg); }
+      100% { transform: translate3d(-8px, 112vh, 0) rotate(340deg); }
+    }
+
+    @keyframes sakura-spin {
+      0% { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(18deg) scale(0.92); }
+    }
+
+    .hero {
+      padding-top: 28px;
+      text-align: center;
+    }
+
+    .hero img,
+    .photo-grid img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    .hero img {
+      aspect-ratio: 4 / 5;
+      margin-bottom: 26px;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.72);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+      margin-top: 18px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .date-main {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--sub);
+    }
+
+    .message {
+      font-size: 16px;
+      text-align: center;
+      white-space: pre-line;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: var(--line);
+      margin: 18px auto;
+    }
+
+    .names {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .family {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0 0 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .info-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .info-item:last-child { border-bottom: 0; }
+
+    .label {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .value {
+      font-size: 16px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .photo-grid img {
+      aspect-ratio: 1 / 1.15;
+    }
+
+    .map-box {
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,245,247,0.9));
+      border: 1px solid rgba(178,141,107,0.16);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .map-place {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .map-hall {
+      font-size: 14px;
+      color: var(--sub);
+      margin-bottom: 14px;
+    }
+
+    .map-address {
+      font-size: 15px;
+      margin-bottom: 18px;
+      color: #4f453f;
+    }
+
+    .map-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-kakao {
+      background: #fee500;
+      color: #191919;
+    }
+
+    .btn-copy {
+      background: var(--button);
+      color: var(--button-text);
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--sub);
+      font-size: 13px;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="sakura-layer" id="sakuraLayer"></div>
+
+  <div class="wrap">
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80" alt="대표 사진" />
+
+      <div class="card">
+        <div class="eyebrow">Wedding Invitation</div>
+        <h1>호중 ♥ 혜림</h1>
+        <div class="date-main">2026년 5월 3일 토요일 오후 2시</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">초대의 글</div>
+      <div class="message">서로의 계절이 되어온 두 사람이
+같은 방향을 바라보며
+평생을 함께 걷고자 합니다.
+
+소중한 분들을 모시고
+기쁜 마음으로 첫걸음을 내딛으려 하오니
+부디 오셔서 축복해 주시면 감사하겠습니다.</div>
+      <div class="divider"></div>
+      <div class="names">신랑 호중 · 신부 혜림</div>
+      <div class="family">신랑측 혼주 홍길동 · 김영희
+신부측 혼주 이철수 · 박민정</div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">예식 안내</div>
+      <div class="info-list">
+        <div class="info-item">
+          <div class="label">Date</div>
+          <div class="value">2026년 10월 17일 토요일 오후 1시</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Place</div>
+          <div class="value">호텔수성 피오니홀</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Address</div>
+          <div class="value">대구광역시 수성구 용학로 106-7</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">오시는 길</div>
+      <div class="map-box">
+        <div class="map-place">호텔수성</div>
+        <div class="map-hall">피오니홀</div>
+        <div class="map-address" id="venueAddress">대구광역시 수성구 용학로 106-7</div>
+        <div class="map-actions">
+          <a class="btn btn-kakao" href="https://map.kakao.com/link/search/호텔수성%20피오니홀" target="_blank" rel="noopener noreferrer">카카오지도 보기</a>
+          <button class="btn btn-copy" onclick="copyAddress()">주소 복사</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">사진</div>
+      <div class="photo-grid">
+        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="웨딩 사진 1" />
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="웨딩 사진 2" />
+        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=800&q=80" alt="웨딩 사진 3" />
+        <img src="https://images.unsplash.com/photo-1513278974582-3e1b4a4fa21d?auto=format&fit=crop&w=800&q=80" alt="웨딩 사진 4" />
+      </div>
+    </section>
+
+    <div class="footer">두 사람의 새로운 시작에 함께해 주세요.</div>
+  </div>
+
+  <script>
+    const sakuraLayer = document.getElementById('sakuraLayer');
+    const petalCount = 36;
+
+    for (let i = 0; i < petalCount; i++) {
+      const petal = document.createElement('span');
+      petal.className = 'sakura';
+
+      const left = Math.random() * 100;
+      const size = 12 + Math.random() * 18;
+      const duration = 10 + Math.random() * 12;
+      const delay = Math.random() * -22;
+      const opacity = 0.28 + Math.random() * 0.52;
+
+      petal.style.left = left + 'vw';
+      petal.style.width = size + 'px';
+      petal.style.height = size + 'px';
+      petal.style.animationDuration = duration + 's';
+      petal.style.animationDelay = delay + 's';
+      petal.style.opacity = opacity;
+
+      sakuraLayer.appendChild(petal);
+    }
+
+    async function copyAddress() {
+      const text = document.getElementById('venueAddress').innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        alert('주소가 복사되었습니다.');
+      } catch (e) {
+        alert('주소 복사에 실패했습니다. 직접 복사해 주세요.');
+      }
+    }
+  </script>
+</body>
+</html>
